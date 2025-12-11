@@ -1,0 +1,55 @@
+{% extends 'base.htm'%}
+{% block start%}
+ <h1 style="z-index:300;font-size: 10px;">{{U_name}}</h1>
+    <div class="container">
+
+            <h1>Register</h1>
+            <div class="h1">  </div>
+
+
+        <div class="form">
+           
+             <!-- <h1>{{email}}</h1> -->
+            <!-- enctype is more files> -->
+            <form action="" method="post" enctype="multipart/form-data">
+                <!-- <label for="u_name"></label> -->
+                 {% csrf_token %}
+                <input id="u_name" name="name" type="text"  placeholder="Username" required>
+                <input id="emails" name="email" type="email" placeholder="Email address" required>
+                <input id="password" name="password" type="password" placeholder="Password" required>
+                <input class="submit" name="submit" type="submit" value="submit"  required >
+            </form>
+        </div>
+    </div>
+     <table class="table">
+
+  <tbody>
+    {% if exists %}
+    <tr></tr>
+    {% else %}
+    <tr>
+      <th scope="row"></th>
+      <td>s no </td>
+      <td>username</td>
+      <td>email</td>
+      <td>password</td>
+    </tr>
+    {% endif %}
+      {% for i in query %}
+    <tr>
+      <th scope="row"></th>
+       <td>1</td>
+     <td>{{forloop.counter}}</td>
+      <td>{{i.U_name}}</td>
+      <td>{{i.U_email}}</td>
+      <td>{{i.U_password}}</td>
+      <td>
+        <a href="/delete_U/{{i.id}}/" class = "btn btn-danger">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+
+  </tbody>
+</table>
+    <!-- {{ query }} -->
+{% endblock %}
